@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رفّ المانهوا</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="دليل عربي للمانجا والمانهوا والكوميكس من مصادرها الرسمية، مع أعمال أصلية ومولّد قصص مانهوا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap">
+<!-- ضع كود إعلانات Google AdSense هنا بعد قبول موقعك -->
+<style>
+/* Layout: one-column phone app — sticky header, content panels, fixed bottom tab bar */
+:root{
+  --paper:#F3F5F7; --card:#FFFFFF; --ink:#14171C; --muted:#5B6470;
+  --line:#DCE1E6; --accent:#0E7C86; --accent-ink:#FFFFFF; --mark:#F2C14E;
+  --dot:rgba(20,23,28,.07);
+  --display:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+  --nav-h:64px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0F1215; --card:#181C21; --ink:#ECEFF2; --muted:#9AA4AF;
+  --line:#2A3038; --accent:#3FB8C2; --accent-ink:#0B1216; --mark:#E7B840;
+  --dot:rgba(236,239,242,.06); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1215; --card:#181C21; --ink:#ECEFF2; --muted:#9AA4AF;
+  --line:#2A3038; --accent:#3FB8C2; --accent-ink:#0B1216; --mark:#E7B840;
+  --dot:rgba(236,239,242,.06); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;
+  margin:0;-webkit-tap-highlight-color:transparent;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 16px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px;border-radius:8px}
+
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.logo{font-family:var(--display);font-size:1.45rem;font-weight:700;margin:0;line-height:1.2}
+.logo span{background:linear-gradient(transparent 60%,var(--mark) 60%);padding:0 2px}
+.tag{font-size:.8rem;color:var(--muted)}
+
+.hero{background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:9px 9px;border-bottom:1px solid var(--line)}
+.hero .wrap{padding-block:22px}
+.hero h2{font-family:var(--display);font-size:1.6rem;line-height:1.35;margin:0 0 6px;text-wrap:balance}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+
+main .wrap{padding-block:18px;display:grid;gap:16px}
+.section-title{font-family:var(--display);font-size:1.2rem;margin:4px 0 0}
+.hint{color:var(--muted);font-size:.9rem;margin:-8px 0 0}
+
+/* filter chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:.9rem;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.search{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;font:inherit;color:var(--ink);min-height:48px}
+
+/* platform list */
+.list{display:grid;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start}
+.badge{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-size:1.3rem;color:#fff}
+.item h3{margin:0;font-size:1.05rem;line-height:1.4}
+.item p{margin:4px 0 8px;color:var(--muted);font-size:.92rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pill{font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--muted)}
+.pill.ok{border-color:var(--accent);color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;
+  background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.empty{color:var(--muted);text-align:center;padding:24px 0}
+
+/* my works */
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:start;padding:0;display:flex;flex-direction:column}
+.cover{aspect-ratio:3/4;max-width:100%;width:100%;display:grid;place-items:center;font-family:var(--display);font-size:1.4rem;color:#fff;padding:10px;text-align:center;line-height:1.3}
+.work .info{padding:10px}
+.work strong{display:block;font-size:.95rem;line-height:1.4}
+.work small{color:var(--muted)}
+.example{display:inline-block;font-size:.7rem;background:var(--mark);color:#14171C;border-radius:4px;padding:0 6px;margin-bottom:4px}
+
+/* reader */
+.reader{position:fixed;inset:0;z-index:20;background:#000;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.reader-bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  background:rgba(0,0,0,.85);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
+.reader-bar button{background:#fff;color:#000;border:0;border-radius:10px;min-height:40px;padding:0 14px;font-weight:700;cursor:pointer}
+.reader img{display:block;width:100%;max-width:720px;margin:0 auto}
+.reader-end{color:#fff;text-align:center;padding:32px 16px calc(32px + env(safe-area-inset-bottom,0px))}
+
+/* generator */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+.panel label{font-weight:700;font-size:.95rem}
+.story{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:10px}
+.story h3{font-family:var(--display);font-size:1.35rem;margin:0;line-height:1.4}
+.story dl{margin:0;display:grid;gap:8px}
+.story dt{font-size:.78rem;color:var(--muted);letter-spacing:.02em}
+.story dd{margin:0}
+.story ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 12px);
+  background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:10px;font-size:.9rem;z-index:30}
+
+/* bottom nav */
+nav.tabs{position:fixed;inset:auto 0 0 0;z-index:10;background:var(--card);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav.tabs .inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);height:var(--nav-h)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--muted);font-size:.8rem;font-weight:500}
+nav.tabs a svg{width:24px;height:24px}
+nav.tabs a[aria-current="page"]{color:var(--accent);font-weight:700}
+
+footer{color:var(--muted);font-size:.8rem;text-align:center}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media (min-width:560px){.works{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<div dir="rtl" lang="ar">
+<header>
+  <div class="wrap">
+    <h1 class="logo">رفّ <span>المانهوا</span></h1>
+    <span class="tag">قراءة من المصدر الرسمي</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h2 id="heroTitle">كل المانجا العربية الرسمية في مكان واحد</h2>
+    <p id="heroText">اختر المنصة، واقرأ من تطبيقها أو موقعها الرسمي. بهذا تدعم المترجمين والرسامين وتصلك الفصول بجودة كاملة.</p>
+  </div>
+</section>
+
+<main>
+  <!-- ===== تبويب 1: المنصات الرسمية ===== -->
+  <div class="wrap" id="view-platforms">
+    <input class="search" id="q" type="search" placeholder="ابحث عن منصة أو نوع…" aria-label="بحث">
+    <div class="chips" id="filters" role="group" aria-label="تصفية حسب النوع"></div>
+    <div class="list" id="platformList"></div>
+    <!-- مساحة إعلان: ضع كود وحدة AdSense داخل هذا العنصر واحذف hidden -->
+    <div class="ad-slot" hidden></div>
+    <footer>الروابط تفتح الصفحات الرسمية. هذا الموقع لا يستضيف أي فصول لأعمال الآخرين.</footer>
+  </div>
+
+  <!-- ===== تبويب 2: أعمالي ===== -->
+  <div class="wrap" id="view-mine" hidden>
+    <h2 class="section-title">أعمالي الأصلية</h2>
+    <p class="hint">مانهوا وكوميكس من تأليفي. اضغط على العمل لقراءته.</p>
+    <div class="works" id="worksGrid"></div>
+  </div>
+
+  <!-- ===== تبويب 3: مولّد القصص ===== -->
+  <div class="wrap" id="view-bot" hidden>
+    <h2 class="section-title">بوت المانهوا</h2>
+    <p class="hint">يكتب لك فكرة مانهوا كاملة: العنوان والبطل والصراع وتقسيم الفصل الأول إلى لوحات جاهزة للرسم.</p>
+    <div class="panel">
+      <label for="genre">اختر النوع</label>
+      <div class="chips" id="genreChips" role="group" aria-label="النوع"></div>
+      <div class="row">
+        <button class="btn" id="genBtn" type="button">اكتب فكرة جديدة</button>
+        <button class="btn ghost" id="copyBtn" type="button">نسخ الفكرة</button>
+      </div>
+      <div class="story" id="story" aria-live="polite"></div>
+    </div>
+  </div>
+</main>
+
+<div class="reader" id="reader" hidden>
+  <div class="reader-bar"><strong id="readerTitle"></strong><button type="button" id="closeReader">إغلاق</button></div>
+  <div id="readerPages"></div>
+  <div class="reader-end">انتهى الفصل</div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<nav class="tabs" aria-label="الأقسام">
+  <div class="inner">
+    <a href="#platforms" data-view="platforms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6v14H4zM14 5l5 1.5-3 13-5-1.5z"/></svg>المنصات</a>
+    <a href="#mine" data-view="mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>أعمالي</a>
+    <a href="#bot" data-view="bot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg>البوت</a>
+  </div>
+</nav>
+</div>
+
+<script>
+/* =========================================================
+   1) المنصات الرسمية — أضف منصة جديدة بنسخ عنصر وتعديله
+   ========================================================= */
+const PLATFORMS = [
+  { name:"مانجا العربية", color:"#0E7C86", letter:"م",
+    desc:"أكبر منصة عربية رسمية: مانجا يابانية مترخّصة، ويب تون كوري، وأعمال عربية أصلية. تطبيق مجاني.",
+    types:["مانجا","مانهوا","أعمال عربية"], age:"13+",
+    links:[ {label:"الموقع الرسمي", url:"https://mangaarabia.com/"},
+            {label:"تطبيق الشباب (آيفون)", url:"https://apps.apple.com/app/id1592356485"} ] },
+  { name:"مانجا للصغار", color:"#C6503A", letter:"ص",
+    desc:"نسخة الأطفال من مانجا العربية بمحتوى آمن ومناسب للعائلة.",
+    types:["مانجا","للأطفال"], age:"9+",
+    links:[ {label:"تطبيق آيفون", url:"https://apps.apple.com/app/id1578649933"},
+            {label:"الموقع الرسمي", url:"https://mangaarabia.com/"} ] },
+  { name:"MangaToon", color:"#6B4BB8", letter:"M",
+    desc:"تطبيق قصص مصوّرة وروايات فيه قسم عربي، ويسمح للكتّاب بنشر أعمالهم.",
+    types:["مانهوا","مانها","كوميكس"], age:"17+",
+    links:[ {label:"تطبيق آيفون", url:"https://apps.apple.com/eg/app/mangatoon/id1385287093"} ] },
+  { name:"WEBTOON", color:"#1F9D55", letter:"W",
+    desc:"أكبر منصة ويب تون في العالم. المحتوى بالإنجليزية وغيرها، ويمكنك نشر أعمالك فيها مجانًا عبر Canvas.",
+    types:["مانهوا","كوميكس","انشر عملك"], age:"12+",
+    links:[ {label:"الموقع الرسمي", url:"https://www.webtoons.com/"} ] }
+];
+
+/* =========================================================
+   2) أعمالي — ارفع صور الفصل بجانب هذا الملف ثم اكتب أسماءها
+      مثال: pages:["work1/ch1/01.jpg","work1/ch1/02.jpg"]
+   ========================================================= */
+function samplePanel(n, bg){ // صفحات تجريبية فقط — احذفها بعد إضافة أعمالك
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 1000'><rect width='720' height='1000' fill='${bg}'/><rect x='40' y='40' width='640' height='560' fill='none' stroke='#fff' stroke-width='6'/><rect x='40' y='640' width='300' height='320' fill='none' stroke='#fff' stroke-width='6'/><rect x='380' y='640' width='300' height='320' fill='none' stroke='#fff' stroke-width='6'/><text x='360' y='340' font-size='64' text-anchor='middle' fill='#fff' font-family='sans-serif'>لوحة ${n}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+const MY_WORKS = [
+  { title:"حارس الرمال", genre:"فانتازيا", color:"#B5772B", example:true,
+    chapters:[ {name:"الفصل 1", pages:[samplePanel(1,"#8A5A22"),samplePanel(2,"#6E4719"),samplePanel(3,"#553712")]} ] },
+  { title:"الطابق 99", genre:"غموض", color:"#2E4A7D", example:true,
+    chapters:[ {name:"الفصل 1", pages:[samplePanel(1,"#2E4A7D"),samplePanel(2,"#233960")]} ] }
+];
+
+/* ================= لا حاجة لتعديل ما يلي ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast.h); toast.h=setTimeout(()=>t.hidden=true,1800); }
+
+/* --- platforms --- */
+let activeType = "الكل";
+function renderFilters(){
+  const types = ["الكل", ...new Set(PLATFORMS.flatMap(p=>p.types))];
+  $("#filters").innerHTML = types.map(t=>`<button type="button" class="chip" aria-pressed="${t===activeType}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+}
+function renderPlatforms(){
+  const q = $("#q").value.trim();
+  const items = PLATFORMS.filter(p =>
+    (activeType==="الكل" || p.types.includes(activeType)) &&
+    (!q || (p.name+p.desc+p.types.join(" ")).toLowerCase().includes(q.toLowerCase())));
+  $("#platformList").innerHTML = items.length ? items.map(p=>`
+    <article class="item">
+      <div class="badge" style="background:${p.color}" aria-hidden="true">${esc(p.letter)}</div>
+      <div style="min-width:0">
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.desc)}</p>
+        <div class="meta"><span class="pill ok">رسمي</span>${p.types.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}<span class="pill">العمر ${esc(p.age)}</span></div>
+        <div class="links">${p.links.map((l,i)=>`<a class="btn ${i?'ghost':''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
+      </div>
+    </article>`).join("") : `<p class="empty">لا توجد نتائج. جرّب كلمة أخرى.</p>`;
+}
+$("#filters").addEventListener("click", e=>{ const b=e.target.closest(".chip"); if(!b) return; activeType=b.dataset.t; renderFilters(); renderPlatforms(); });
+$("#q").addEventListener("input", renderPlatforms);
+
+/* --- my works + reader --- */
+function renderWorks(){
+  $("#worksGrid").innerHTML = MY_WORKS.map((w,i)=>`
+    <button type="button" class="work" data-i="${i}">
+      <div class="cover" style="background:${w.color}">${esc(w.title)}</div>
+      <div class="info">${w.example?'<span class="example">مثال</span>':''}<strong>${esc(w.title)}</strong><small>${esc(w.genre)} · ${w.chapters.length} فصل</small></div>
+    </button>`).join("");
+}
+$("#worksGrid").addEventListener("click", e=>{
+  const b=e.target.closest(".work"); if(!b) return;
+  const w=MY_WORKS[+b.dataset.i], ch=w.chapters[0];
+  $("#readerTitle").textContent = w.title+" — "+ch.name;
+  $("#readerPages").innerHTML = ch.pages.map((src,i)=>`<img src="${esc(src)}" alt="صفحة ${i+1}" loading="lazy">`).join("");
+  const r=$("#reader"); r.hidden=false; r.scrollTop=0; document.body.style.overflow="hidden";
+});
+$("#closeReader").addEventListener("click", ()=>{ $("#reader").hidden=true; document.body.style.overflow=""; });
+
+/* --- story bot --- */
+const G = {
+  "أكشن":   {hero:["فتى يعمل في توصيل الطلبات","مقاتلة سابقة فقدت ذاكرتها","حارس أمن في برج تجاري"], power:["يرى حركة خصمه قبل ثانيتين","تتحول ضرباتها إلى موجات صوتية","يستطيع تخزين الألم وإطلاقه دفعة واحدة"], world:["مدينة تحكمها بطولات قتال سرية","حي قديم تتصارع عليه عصابتان"], goal:["الفوز بالبطولة لدفع علاج أخته","حماية الحي من الهدم"], twist:["المدرّب الذي ساعده هو من أسس البطولة","خصمه الأقوى هو أخوه المفقود"]},
+  "فانتازيا":{hero:["راعي غنم في قرية صحراوية","أميرة هاربة من قصرها","تلميذ ساحر فاشل"], power:["يتحكم بالرمال حين يغضب","تسمع أصوات الجن الأمناء","يعيد الزمن ثلاث دقائق مرة في اليوم"], world:["مملكة واحات تختفي كل مئة عام","عالم تحت الكثبان فيه مدن من زجاج"], goal:["إيجاد البوابة قبل أن تُغلق","استعادة الخاتم المسروق من القصر"], twist:["البطل نفسه هو البوابة","المرشد الحكيم هو الساحر الذي لعن المملكة"]},
+  "غموض":   {hero:["طالبة صحافة فضولية","محقق متقاعد يعمل حارسًا ليليًا","فتى يرث شقة جدّه"], power:["ذاكرة فوتوغرافية","يلاحظ الكذب من نبرة الصوت","يرى آخر لحظة عاشتها الأشياء"], world:["عمارة قديمة يختفي سكانها واحدًا تلو الآخر","مدرسة داخلية بها طابق غير موجود في الخرائط"], goal:["كشف سر الطابق المفقود","معرفة من أرسل الرسائل المجهولة"], twist:["الرسائل كتبها البطل نفسه قبل أن يفقد ذاكرته","الضحية الأولى ما زالت حيّة وتراقبهم"]},
+  "رومانسي":{hero:["طالب هندسة خجول","رسّامة تعمل في مقهى","مذيعة راديو ليلية"], power:["يكتب رسائل لا يرسلها أبدًا","ترسم وجوه الزبائن دون أن يعلموا","تقرأ رسائل المستمعين على الهواء"], world:["مقهى صغير في حي جامعي","محطة راديو على وشك الإغلاق"], goal:["الاعتراف قبل نهاية الفصل الدراسي","إنقاذ المحطة بحملة من المستمعين"], twist:["الشخص الذي تكتب له هو صاحب الرسائل المجهولة","المنافس الذي تكرهه هو من يدعم المحطة سرًا"]},
+  "خيال علمي":{hero:["مهندسة صيانة في محطة فضائية","ولد يعيش في مدينة تحت البحر","روبوت توصيل اكتسب وعيًا"], power:["تتواصل مع الآلات بلمسها","يتنفس تحت الماء دون جهاز","يستطيع نسخ نفسه مرة واحدة فقط"], world:["محطة مدارية فوق أرض مهجورة","مدينة يُحسب فيها عمر كل شخص بعدّاد"], goal:["إعادة الاتصال بالأرض","إيقاف العدّاد قبل وصوله للصفر"], twist:["الأرض لم تُهجر بل هم من نُفوا","العدّاد يقيس شيئًا آخر غير العمر"]}
+};
+const TITLES = ["ظلّ","بوابة","وعد","صدى","مفتاح","نجم","رماد","قلب","حارس","سرّ"];
+const TITLES2 = ["الرمال","الطابق الأخير","المدينة الصامتة","الواحة","منتصف الليل","البحر العميق","الكثبان","الذاكرة"];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+let genre = "فانتازيا", lastText = "";
+
+function renderGenres(){
+  $("#genreChips").innerHTML = Object.keys(G).map(g=>`<button type="button" class="chip" aria-pressed="${g===genre}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
+}
+$("#genreChips").addEventListener("click", e=>{ const b=e.target.closest(".chip"); if(!b) return; genre=b.dataset.g; renderGenres(); generate(); });
+
+function generate(){
+  const d=G[genre], s={title:pick(TITLES)+" "+pick(TITLES2), hero:pick(d.hero), power:pick(d.power), world:pick(d.world), goal:pick(d.goal), twist:pick(d.twist)};
+  const panels = [
+    `لقطة واسعة تُعرّف بالمكان: ${s.world}.`,
+    `نرى البطل: ${s.hero}، في يوم عادي يملؤه الملل.`,
+    `حادثة مفاجئة تكشف قدرته لأول مرة: ${s.power}.`,
+    `شخص غامض يراقبه من بعيد ويبتسم.`,
+    `البطل يقرّر هدفه: ${s.goal}.`,
+    `آخر لوحة (لقطة قريبة على العينين): تلميح إلى أن الأمور ليست كما تبدو.`
+  ];
+  $("#story").innerHTML = `
+    <h3>${esc(s.title)}</h3>
+    <dl>
+      <div><dt>النوع</dt><dd>${esc(genre)}</dd></div>
+      <div><dt>البطل</dt><dd>${esc(s.hero)}</dd></div>
+      <div><dt>القدرة أو الميزة</dt><dd>${esc(s.power)}</dd></div>
+      <div><dt>العالم</dt><dd>${esc(s.world)}</dd></div>
+      <div><dt>الهدف</dt><dd>${esc(s.goal)}</dd></div>
+      <div><dt>المفاجأة الكبرى (لا تكشفها مبكرًا)</dt><dd>${esc(s.twist)}</dd></div>
+    </dl>
+    <div><dt style="font-size:.78rem;color:var(--muted)">الفصل الأول، لوحة لوحة</dt>
+    <ol>${panels.map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div>`;
+  lastText = `${s.title}\nالنوع: ${genre}\nالبطل: ${s.hero}\nالقدرة: ${s.power}\nالعالم: ${s.world}\nالهدف: ${s.goal}\nالمفاجأة: ${s.twist}\n\nالفصل الأول:\n`+panels.map((p,i)=>`${i+1}. ${p}`).join("\n");
+}
+$("#genBtn").addEventListener("click", generate);
+$("#copyBtn").addEventListener("click", ()=>{
+  const done=()=>toast("تم نسخ الفكرة");
+  try{ navigator.clipboard.writeText(lastText).then(done).catch(()=>fallbackCopy()); }catch(e){ fallbackCopy(); }
+  function fallbackCopy(){ const r=document.createRange(); r.selectNodeContents($("#story")); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("حدّد النص وانسخه يدويًا"); }
+});
+
+/* --- tabs via hash --- */
+const HERO = {
+  platforms:["كل المانجا العربية الرسمية في مكان واحد","اختر المنصة، واقرأ من تطبيقها أو موقعها الرسمي. بهذا تدعم المترجمين والرسامين وتصلك الفصول بجودة كاملة."],
+  mine:["أعمال أصلية تُنشر هنا أولًا","قصص مصوّرة عربية من تأليفي. اقرأها مجانًا على هاتفك بالتمرير للأسفل."],
+  bot:["ليس لديك فكرة؟ البوت يكتبها لك","اختر النوع واضغط الزر، وستحصل على قصة وتقسيم لوحات جاهز للرسم."]
+};
+function show(){
+  const v = ["platforms","mine","bot"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "platforms";
+  for(const k of ["platforms","mine","bot"]) $("#view-"+k).hidden = k!==v;
+  document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.dataset.view===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  $("#heroTitle").textContent=HERO[v][0]; $("#heroText").textContent=HERO[v][1];
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange", show);
+
+renderFilters(); renderPlatforms(); renderWorks(); renderGenres(); generate(); show();
+</script>
+</body>
+</html>
